@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Financial Lens</title>
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#101619" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Lens" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="icon" href="icon-192.png" />
+<meta name="description" content="Financial Lens: private portfolio and cash analytics that run in your browser." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  html, body { margin:0; padding:0; background:#fff; }
+  #root { min-height:100vh; }
+  #boot { font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:13px; color:#64748b;
+          display:flex; align-items:center; justify-content:center; height:100vh; }
+</style>
+</head>
+<body>
+<div id="root"><div id="boot">Loading&hellip;</div></div>
+<script src="app.js"></script>
+<script>
+  // Offline support. Harmless where it is unavailable (file://, old browsers).
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function (e) {
+        console.warn("Offline mode unavailable:", e);
+      });
+    });
+  }
+</script>
+</body>
+</html>
