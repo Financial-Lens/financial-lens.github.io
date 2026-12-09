@@ -1,7 +1,7 @@
 /* Financial Lens service worker.
    The app is entirely client-side, so the whole thing can be cached and run
    with no network at all. Bump CACHE when app.js changes to force a refresh. */
-const CACHE = "lens-v66";
+const CACHE = "lens-v67";
 const SHELL = [
   "./", "./index.html", "./app.js", "./manifest.webmanifest",
   "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png",
