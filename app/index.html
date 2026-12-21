@@ -4,17 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Financial Lens</title>
-<meta name="description" content="Financial Lens with a Classic / Lite switch. Private, in your browser; your files stay on your device.">
+<meta name="description" content="Financial Lens with a Pro / Essentials switch. Private, in your browser; your files stay on your device.">
 <style>html,body{margin:0}#boot{font:15px system-ui,sans-serif;padding:24px;color:#5A6762}</style>
-<link rel="manifest" href="manifest.webmanifest" />
-<meta name="theme-color" content="#101619" />
-<link rel="apple-touch-icon" href="apple-touch-icon.png" />
-<link rel="icon" href="icon-192.png" />
 <script src="bridge.js"></script>
 </head>
 <body>
 <div id="root"><div id="boot">Loading Financial Lens…</div></div>
 <script>FLCombined.load();</script>
-<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>

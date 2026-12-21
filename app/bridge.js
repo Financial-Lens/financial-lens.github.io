@@ -111,7 +111,7 @@
     var r = { ok: true };
     try { r = FL.sync(mode); } catch (e) { r = { ok: false, error: String(e) }; }
     if (!r.ok) { // couldn't copy (browser storage full): open on the side that holds the freshest data
-      mode = r.src || mode; FL.note = "Couldn't copy your data into the other design (browser storage is full), so it is unchanged there. You are viewing the " + (mode === "lite" ? "Lite" : "Classic") + " design that has your latest data.";
+      mode = r.src || mode; FL.note = "Couldn't copy your data into the other design (browser storage is full), so it is unchanged there. You are viewing the " + (mode === "lite" ? "Essentials" : "Pro") + " design that has your latest data.";
     }
     try { setItem(MODE_KEY, mode); } catch (e) {}
     FL.mode = mode;
@@ -159,10 +159,10 @@
     ].join("");
     document.head.appendChild(css);
     var box = document.createElement("div"); box.id = "fl-toggle"; box.setAttribute("role", "group"); box.setAttribute("aria-label", "Choose design");
-    [["classic", "Classic"], ["lite", "Lite"]].forEach(function (m) {
+    [["classic", "Pro"], ["lite", "Essentials"]].forEach(function (m) {
       var b = document.createElement("button"); b.type = "button"; b.textContent = m[1]; b.setAttribute("data-mode", m[0]);
       b.setAttribute("aria-pressed", FL.mode === m[0] ? "true" : "false");
-      b.title = m[0] === "classic" ? "The original Financial Lens" : "The simpler Lite design";
+      b.title = m[0] === "classic" ? "The full Financial Lens (Pro)" : "The simpler Essentials design";
       b.addEventListener("click", function () { FL.switchTo(m[0]); });
       box.appendChild(b);
     });
