@@ -10,8 +10,7 @@ targets, yield overrides and the hide-amounts setting from whichever design you 
 Settings that exist in only one design (Pro's journal, notes and checking accounts; Essentials's retirement
 sliders) stay with that design and are untouched.
 
-Everything stays in this browser's local storage. Nothing is uploaded. (Pro itself loads its fonts
-from Google Fonts when you are online, as the original does; Essentials does not.)
+Everything stays in this browser's local storage. Your files are never uploaded. (Only if you use the optional AI or market-data features is the data they need sent to the provider you choose.) Fonts are bundled, so the app works fully offline.
 
 Files
   index.html      the page you open

@@ -175,7 +175,12 @@
 
   FL.load = function () {
     var mode = FL.boot();
-    function done() { FL.mountToggle(); }
+    function done() {
+      FL.mountToggle();
+      var sh = document.createElement("script"); sh.src = "shell.js?v=1";
+      sh.onload = function () { try { if (FL.afterMount) FL.afterMount(); } catch (e) {} };
+      document.body.appendChild(sh);
+    }
     if (mode === "lite") { var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "lite/app.css"; document.head.appendChild(l); }
     var s = document.createElement("script"); s.src = (mode === "lite" ? "lite/app.js" : "classic/app.js") + "?v=1"; s.onload = done;
     s.onerror = function () { var r = document.getElementById("root"); if (r) r.textContent = "Couldn't load the " + mode + " design files."; done(); };

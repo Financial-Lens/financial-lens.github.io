@@ -3,13 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>Financial Lens</title>
-<meta name="description" content="Financial Lens with a Pro / Essentials switch. Private, in your browser; your files stay on your device.">
+<meta name="description" content="Financial Lens: a private, in-browser portfolio tracker. Explore it with sample data, or import your own brokerage CSV or Excel exports. Your files stay on your device.">
+<meta name="theme-color" content="#0B6B5C">
+<meta property="og:title" content="Financial Lens">
+<meta property="og:description" content="See what your portfolio really holds. Private, in your browser, no account.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <style>html,body{margin:0}#boot{font:15px system-ui,sans-serif;padding:24px;color:#5A6762}</style>
 <script src="bridge.js"></script>
 </head>
 <body>
 <div id="root"><div id="boot">Loading Financial Lens…</div></div>
-<script>FLCombined.load();</script>
+<script src="boot.js"></script>
 </body>
 </html>
