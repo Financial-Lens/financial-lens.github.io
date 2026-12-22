@@ -180,7 +180,7 @@
       var sh = document.createElement("script"); sh.src = "shell.js?v=1";
       sh.onload = function () {
         try { if (FL.afterMount) FL.afterMount(); } catch (e) {}
-        var ad = document.createElement("script"); ad.src = "advisor.js?v=1"; document.body.appendChild(ad);
+        var ad = document.createElement("script"); ad.src = "advisor.js?v=2"; document.body.appendChild(ad);
       };
       document.body.appendChild(sh);
     }

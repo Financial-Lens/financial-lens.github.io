@@ -367,7 +367,6 @@
     ".adv-goal{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;align-items:end;margin-bottom:8px}",
     ".adv-foot{color:var(--mu);font-size:12.5px;margin-top:16px}",
     ".adv-hide .adv-stat b{filter:blur(6px)}",
-    "#fl-toggle .adv-open{margin-left:4px;border-left:1px solid rgba(255,255,255,.2);border-radius:0 999px 999px 0}",
     "@media (max-width:640px){.adv{padding:16px 14px}.adv-goal{grid-template-columns:1fr 1fr}.adv-back{padding-top:48px}}",
     "@media print{.adv-back{display:none}}"
   ].join("");
@@ -515,14 +514,37 @@
   }
   function setMix(k, v) { if (v === "") delete P.mix[k]; else P.mix[k] = Number(v); save(); }
 
-  /* ---------- mount the button in the Pro | Essentials switch ---------- */
-  function mount() {
-    var t = document.getElementById("fl-toggle");
-    if (!t || t.querySelector(".adv-open")) return;
-    var b = el("button", { type: "button", class: "adv-open", text: "Plan", title: "Plan check-up: emergency fund, Roth window, Social Security, withdrawal rate and more" });
-    b.addEventListener("click", function () { open(); }); t.appendChild(b);
+  /* ---------- mount "Plan check-up" in the left navigation (both designs) ---------- */
+  var ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;opacity:.9"><path d="M9 11l2 2 4-4"></path><rect x="4" y="4" width="16" height="16" rx="2"></rect></svg>';
+  var LABEL = "Plan check-up";
+  function textOf(n) { return (n.textContent || "").replace(/\d+$/, "").trim(); }
+  function ensureNav() {
+    // Pro: <nav class="pl-nav"> of <button class="pl-nav-item">
+    var pro = document.querySelector("nav.pl-nav");
+    if (pro && !pro.querySelector(".adv-nav")) {
+      var b = el("button", { type: "button", class: "pl-nav-item adv-nav", "aria-label": LABEL + " (profile and advisor-style checks)" });
+      var sp = el("span", { style: "display:inline-flex;align-items:center;gap:11px" }); sp.innerHTML = ICON; sp.appendChild(document.createTextNode(LABEL)); b.appendChild(sp);
+      b.addEventListener("click", function () { open(); });
+      var items = [].slice.call(pro.querySelectorAll("button.pl-nav-item")), ref = items.filter(function (x) { return textOf(x) === "Plan"; })[0];
+      if (ref && ref.nextSibling) pro.insertBefore(b, ref.nextSibling); else pro.appendChild(b);
+    }
+    // Essentials: <nav class="nav"> of <a>
+    var lite = document.querySelector("aside.rail nav.nav");
+    if (lite && !lite.querySelector(".adv-nav")) {
+      var a = el("a", { href: "#plan-check-up", class: "adv-nav", role: "button" }); a.innerHTML = ICON.replace('width="16" height="16"', ""); a.appendChild(document.createTextNode(LABEL));
+      a.addEventListener("click", function (e) { e.preventDefault(); open(); });
+      var links = [].slice.call(lite.querySelectorAll("a")), r2 = links.filter(function (x) { return textOf(x) === "Plan"; })[0];
+      if (r2 && r2.nextSibling) lite.insertBefore(a, r2.nextSibling); else lite.appendChild(a);
+    }
+    // Pro phones: bottom bar
+    var bot = document.querySelector("nav.pl-bottomnav");
+    if (bot && !bot.querySelector(".adv-nav")) {
+      var m = bot.querySelector("button");
+      if (m) { var c = m.cloneNode(false); c.className = (m.className || "") + " adv-nav"; c.removeAttribute("aria-current"); c.style.cssText = m.style.cssText; c.style.borderTopColor = "transparent"; c.style.color = "rgb(91,100,121)"; c.style.fontWeight = "400"; c.textContent = "Check-up"; c.setAttribute("aria-label", LABEL); c.addEventListener("click", function () { open(); }); bot.appendChild(c); }
+    }
   }
   FL.openPlan = open;
-  mount();
-  if (!document.getElementById("fl-toggle")) document.addEventListener("DOMContentLoaded", mount);
+  ensureNav();
+  var navT = null;
+  new MutationObserver(function () { if (navT) return; navT = setTimeout(function () { navT = null; ensureNav(); }, 150); }).observe(document.documentElement, { childList: true, subtree: true });
 })();
