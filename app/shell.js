@@ -53,7 +53,7 @@
 
   var css = el("style");
   css.textContent = [
-    "#fl-info{appearance:none;border:0;background:transparent;color:#C9D6D0;padding:9px 12px;border-radius:999px;cursor:pointer;font:inherit;font-weight:500;font-size:12px}#fl-info:hover{color:#fff}#fl-info:focus-visible{outline:3px solid #4FD1B5;outline-offset:1px}",
+    "#fl-about{margin:40px 0 24px;padding:20px 0 0;border-top:1px solid rgba(128,128,128,.3);max-width:640px}#fl-about h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px;opacity:.7}#fl-about p{margin:0 0 12px;font-size:14px;opacity:.85}#fl-info{appearance:none;border:1px solid currentColor;background:transparent;color:inherit;padding:9px 16px;border-radius:10px;cursor:pointer;font:inherit;font-weight:600;font-size:14px}#fl-info:hover{opacity:.75}#fl-info:focus-visible{outline:3px solid #4FD1B5;outline-offset:2px}",
     ".fl-back{position:fixed;inset:0;z-index:2147483200;background:rgba(10,16,15,.62);display:flex;align-items:center;justify-content:center;padding:16px}",
     ".fl-dlg{background:#FFFDF8;color:#14201F;max-width:640px;width:100%;max-height:88vh;overflow:auto;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.45);font:15px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:22px 24px}",
     ".fl-dlg h2{margin:0 0 4px;font-size:21px}.fl-dlg h3{margin:18px 0 4px;font-size:15px}.fl-dlg p{margin:6px 0}.fl-dlg ul{margin:6px 0 6px 20px;padding:0}.fl-dlg li{margin:3px 0}",
@@ -277,6 +277,27 @@
         if (fs && fs < 11 && n.textContent.trim()) { n.style.fontSize = "11px"; }
         n.setAttribute("data-fl-fs", "1");
       });
+      // About section at the bottom of Data & settings (holds the Legal button)
+      (function () {
+        var main = document.querySelector("main,[role=main]"), old = document.getElementById("fl-about");
+        var h1 = main && main.querySelector("h1"), txt = h1 ? h1.textContent : "";
+        var onData = !!main && (/^Data & settings/i.test(txt) || /Your data stays on this device/i.test(txt));
+        if (!onData) { if (old && old.parentNode) old.parentNode.removeChild(old); return; }
+        var host = main;
+        if (main.querySelector(".pl-top")) { // Pro: the content column is the last child of the main area
+          var kids = [].filter.call(main.children, function (k) { return k.id !== "fl-about"; });
+          host = kids[kids.length - 1] || main;
+        }
+        if (old && old.parentNode === host && host.lastElementChild === old) return;
+        if (old && old.parentNode) old.parentNode.removeChild(old);
+        var box = el("section", { id: "fl-about", "aria-labelledby": "fl-about-h" });
+        box.appendChild(el("h2", { id: "fl-about-h", text: "About" }));
+        box.appendChild(el("p", { text: "Financial Lens is an educational tool for looking at your own investments. Your data stays in this browser." }));
+        var b = el("button", { type: "button", id: "fl-info", text: "Legal, privacy and terms", "aria-label": "Disclaimer, privacy and terms" });
+        b.addEventListener("click", function () { showInfo("disclaimer"); });
+        box.appendChild(b);
+        host.appendChild(box);
+      })();
       // key fields: tell people where the key is kept
       [].forEach.call(document.querySelectorAll("input[type=password]"), function (i) {
         if (i.getAttribute("data-fl-key")) return;
@@ -296,15 +317,7 @@
   new MutationObserver(function () { if (t) return; t = setTimeout(function () { t = null; patch(); }, 400); }).observe(document.documentElement, { childList: true, subtree: true });
 
   /* ---------- 6. Mount ---------- */
-  function mountInfoButton() {
-    var box = document.getElementById("fl-toggle");
-    if (!box || document.getElementById("fl-info")) return;
-    var b = el("button", { type: "button", id: "fl-info", text: "Legal", title: "Disclaimer, privacy and terms", "aria-label": "Disclaimer, privacy and terms" });
-    b.addEventListener("click", function () { showInfo("disclaimer"); });
-    box.appendChild(b);
-  }
   FL.afterMount = function () {
-    mountInfoButton();
     if (!lget(ACK)) showFirstRun();
     patch(); persist();
     setTimeout(checkBackup, 4000); setInterval(checkBackup, 5 * 60 * 1000);
