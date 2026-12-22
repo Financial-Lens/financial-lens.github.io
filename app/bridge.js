@@ -178,7 +178,10 @@
     function done() {
       FL.mountToggle();
       var sh = document.createElement("script"); sh.src = "shell.js?v=1";
-      sh.onload = function () { try { if (FL.afterMount) FL.afterMount(); } catch (e) {} };
+      sh.onload = function () {
+        try { if (FL.afterMount) FL.afterMount(); } catch (e) {}
+        var ad = document.createElement("script"); ad.src = "advisor.js?v=1"; document.body.appendChild(ad);
+      };
       document.body.appendChild(sh);
     }
     if (mode === "lite") { var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "lite/app.css"; document.head.appendChild(l); }
